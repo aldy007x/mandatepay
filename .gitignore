@@ -1,0 +1,9 @@
+node_modules/
+.keys/
+.env
+state.json
+deployments.json
+demo-output.json
+contracts/out/
+contracts/cache/
+contracts/broadcast/

@@ -1,0 +1,22 @@
+{
+  "name": "mandatepay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "MandatePay — agent-to-agent payments for HSK Chain: an HSP-style Payment Mandate flow (terms -> EIP-712 mandate -> wallet signature -> gateway verify -> on-chain settlement -> auditable receipt) with LeashPay-style spend guardrails.",
+  "dependencies": {
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "demo": "tsx src/demo.ts",
+    "seller": "tsx src/seller.ts",
+    "gateway": "tsx src/gateway.ts",
+    "agent": "tsx src/agent.ts"
+  }
+}
