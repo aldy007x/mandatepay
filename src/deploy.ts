@@ -59,6 +59,16 @@ async function main() {
   txHashes.registry = regHash;
   console.log(`MandateRegistry: ${registry} (gateway = ${keys.gateway.address}, tx ${regHash})`);
 
+  // The payer needs a little gas money to call the token faucet on testnet:
+  // on local anvil it was funded above; on public testnet the deployer tops it up.
+  const payerBal = await publicClient.getBalance({ address: keys.payer.address });
+  if (payerBal < parseEther("0.05")) {
+    const top = await deployer.sendTransaction({ to: keys.payer.address, value: parseEther("0.05") });
+    await publicClient.waitForTransactionReceipt({ hash: top });
+    txHashes.payerTopUp = top;
+    console.log(`Topped up payer gas: ${top}`);
+  }
+
   // Fund the payer with demo tUSDC from the token's testnet faucet.
   const payerWallet = walletClient(keys.payer);
   const mintHash = await payerWallet.writeContract({
