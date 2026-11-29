@@ -17,6 +17,7 @@
     "demo": "tsx src/demo.ts",
     "seller": "tsx src/seller.ts",
     "gateway": "tsx src/gateway.ts",
-    "agent": "tsx src/agent.ts"
+    "agent": "tsx src/agent.ts",
+    "deploy": "tsx src/deploy.ts"
   }
 }
